@@ -134,7 +134,6 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: read
-      packages: write
       id-token: write # keyless cosign signing
     outputs:
       digest: ${{ steps.push.outputs.digest }}
@@ -149,11 +148,21 @@ jobs:
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: "v3.1.3"
+      # The package belongs to the paruff account and this repo to the uFawkes org, so
+      # GITHUB_TOKEN can't push to it. Say so here instead of failing at the push.
+      - name: The push token is set
+        env:
+          PUSH_TOKEN: ${{ secrets.GHCR_PUSH_2PARUFF_TOKEN }}
+        run: |
+          if [[ -z "$PUSH_TOKEN" ]]; then
+            echo "::error::GHCR_PUSH_2PARUFF_TOKEN is not set. It needs write:packages on ghcr.io/paruff."
+            exit 1
+          fi
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          username: paruff
+          password: ${{ secrets.GHCR_PUSH_2PARUFF_TOKEN }}
 
       # A malformed tag must fail here, not publish an image nobody can pin.
       - name: Validate the release tag
