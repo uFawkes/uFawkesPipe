@@ -21,14 +21,14 @@ echo "Agent & Skill Validation"
 echo "========================================="
 echo ""
 
-# 1. Check all applies: paths exist
-echo "🔍 Checking applies: frontmatter paths..."
-for f in .agents/agents/*.md .agents/skills/*.md; do
+# 1. Check all applies:/paths: globs match files
+echo "🔍 Checking applies:/paths: frontmatter..."
+for f in .agents/agents/*.md .agents/skills/*/SKILL.md; do
   if [ ! -f "$f" ]; then
     continue
   fi
-  # Extract applies: value from YAML frontmatter
-  applies=$(sed -n '/^---$/,/^---$/p' "$f" | grep "^applies:" | sed 's/applies: *//' || true)
+  # Agents use applies:, skills use paths: (the field Claude Code reads)
+  applies=$(sed -n '/^---$/,/^---$/p' "$f" | grep -E "^(applies|paths):" | sed -E 's/^(applies|paths): *//' || true)
   if [ -n "$applies" ] && [ "$applies" != "**/*" ]; then
     # Check if any files match the pattern (simplified check)
     has_files=false
@@ -42,13 +42,13 @@ for f in .agents/agents/*.md .agents/skills/*.md; do
       fi
     done
     if [ "$has_files" = false ]; then
-      echo -e "${YELLOW}⚠️  $f: applies: '$applies' matches no files${NC}"
+      echo -e "${YELLOW}⚠️  $f: globs: '$applies' matches no files${NC}"
       warnings=$((warnings + 1))
     else
-      echo -e "${GREEN}✅ $f: applies: '$applies' matches files${NC}"
+      echo -e "${GREEN}✅ $f: globs: '$applies' matches files${NC}"
     fi
   else
-    echo -e "${GREEN}✅ $f: applies: wildcard (OK)${NC}"
+    echo -e "${GREEN}✅ $f: globs: wildcard or none (OK)${NC}"
   fi
 done
 
@@ -56,7 +56,7 @@ echo ""
 
 # 2. Check all context file references exist
 echo "🔍 Checking context file references..."
-for f in .agents/agents/*.md .agents/skills/*.md; do
+for f in .agents/agents/*.md .agents/skills/*/SKILL.md; do
   if [ ! -f "$f" ]; then
     continue
   fi
@@ -80,7 +80,7 @@ if [ ! -f "$dora_source" ]; then
   errors=$((errors + 1))
 else
   # Check that agents reference the spec or use consistent format
-  for f in .agents/agents/*.md .agents/skills/*.md; do
+  for f in .agents/agents/*.md .agents/skills/*/SKILL.md; do
     if [ ! -f "$f" ]; then
       continue
     fi
@@ -106,7 +106,7 @@ echo ""
 # 4. Check for credential patterns in agent files
 echo "🔍 Checking for credential patterns..."
 credential_found=false
-for f in .agents/agents/*.md .agents/skills/*.md; do
+for f in .agents/agents/*.md .agents/skills/*/SKILL.md; do
   if [ ! -f "$f" ]; then
     continue
   fi
@@ -130,7 +130,7 @@ echo "🔍 Checking agent registry completeness..."
 # (uFawkesAI), so 0 repo-local agents is expected.
 shopt -s nullglob
 agent_list=(.agents/agents/*.md)
-skill_list=(.agents/skills/*.md)
+skill_list=(.agents/skills/*/SKILL.md)
 spec_list=(.agents/specs/*.md)
 shopt -u nullglob
 echo -e "${GREEN}✅ Found ${#agent_list[@]} repo agents (+4 shared from the devcontainer image), ${#skill_list[@]} skills, ${#spec_list[@]} specs${NC}"
@@ -140,7 +140,7 @@ echo ""
 # 6. Check for overlapping agents
 echo "🔍 Checking for agent/skill overlap..."
 buildpack_desc=$(grep "^description:" .agents/agents/buildpack-agent.md 2> /dev/null | head -1 || true)
-langpack_desc=$(grep "^description:" .agents/skills/language-pack.md 2> /dev/null | head -1 || true)
+langpack_desc=$(grep "^description:" .agents/skills/language-pack/SKILL.md 2> /dev/null | head -1 || true)
 if [ -n "$buildpack_desc" ] && [ -n "$langpack_desc" ]; then
   echo -e "${YELLOW}⚠️  buildpack-agent and language-pack may overlap — verify descriptions are distinct${NC}"
   warnings=$((warnings + 1))

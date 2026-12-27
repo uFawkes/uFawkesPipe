@@ -4,7 +4,8 @@ SKILL = (
     Path(__file__).parent.parent.parent
     / ".agents"
     / "skills"
-    / "woodpecker-authoring-pipelines.md"
+    / "woodpecker-authoring-pipelines"
+    / "SKILL.md"
 )
 
 
@@ -17,4 +18,4 @@ def test_skill_has_probe_technique_and_exec_guardrail():
 def test_skill_credits_source_and_is_not_a_generic_ci_skill():
     text = SKILL.read_text(encoding="utf-8")
     assert "pickled-claude-plugins" in text and "MIT" in text
-    assert not SKILL.with_name("ci-hardening.md").exists()
+    assert not (SKILL.parents[1] / "ci-hardening").exists()

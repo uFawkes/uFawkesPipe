@@ -1,7 +1,6 @@
 ---
 name: woodpecker-pipeline-conventions
-description: Rules for editing uFawkesPipe's own Woodpecker pipeline - image pinning, secrets, approvals, POSIX sh. Load before changing .woodpecker.yml. Rules come from AGENTS.md sections 4 and 5; this is a checklist, not a tutorial.
-applies: .woodpecker.yml
+description: "Use when changing .woodpecker.yml in this repo: image pinning, secrets, event filters, POSIX sh, and what needs the owner to approve first."
 ---
 
 # Woodpecker Pipeline Conventions
