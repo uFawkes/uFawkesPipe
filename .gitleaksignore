@@ -1,0 +1,23 @@
+# Findings a person or agent reviewed: none is a real credential.
+
+# Login examples built from a shell variable or a placeholder.
+3e510a3d52a492f38887d558b5cfec4da1a76710:docs/webhook-api.md:curl-auth-user:151
+4b96cba098b3613496da230336e771e228459d48:examples/fawkespipe-contract-migration/.woodpecker.yml:curl-auth-user:21
+4b96cba098b3613496da230336e771e228459d48:examples/fawkespipe-contract-migration/v0.3/.woodpecker.yml:curl-auth-user:21
+4b96cba098b3613496da230336e771e228459d48:scripts/generate_woodpecker_yml.py:curl-auth-user:126
+d060b1adb9df719e41cb2d9e63df0af8e551d12a:examples/fawkespipe-contract-migration/.woodpecker.yml:curl-auth-user:35
+
+# The public jwt.io example token, a fixture in the secret validator's self-test.
+83e5fe2580d63068cfb79e8f8b813eea70185f83:scripts/test-check-secret-detection.sh:generic-api-key:101
+a4a8b3710d25acffb90585e6436b2d4dd1aa9ddf:scripts/test-check-secret-detection.sh:generic-api-key:101
+
+# Hashes in a detect-secrets baseline, not secrets.
+82c3a1ddff3bf191f24fb37bef993a37dad4881f:.secrets.baseline:generic-api-key:115
+82c3a1ddff3bf191f24fb37bef993a37dad4881f:.secrets.baseline:generic-api-key:124
+82c3a1ddff3bf191f24fb37bef993a37dad4881f:.secrets.baseline:generic-api-key:133
+82c3a1ddff3bf191f24fb37bef993a37dad4881f:.secrets.baseline:generic-api-key:140
+976a09c394c0d317a2dd12ac520b56722fcf7346:.secrets.baseline:generic-api-key:142
+976a09c394c0d317a2dd12ac520b56722fcf7346:.secrets.baseline:generic-api-key:149
+976a09c394c0d317a2dd12ac520b56722fcf7346:.secrets.baseline:generic-api-key:174
+ad1be8e4cd18eef4b8e9ba51c917e213acfc2905:.secrets.baseline:generic-api-key:135
+b869f8e4fddc77f7ae4be0b19a82a2b17e5c527e:.secrets.baseline:generic-api-key:128
