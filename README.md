@@ -429,7 +429,8 @@ runner's platform only.
 
 **Hook stages in the CI image.** Pass `ci-image: ghcr.io/paruff/ufawkes-ci@sha256:<digest>` to
 `reusable-preflight.yml` and its hook stages run in that container, with the same toolchain as a laptop
-(spec R4). The ref must be this repo's image **by digest**; anything else fails the job. The image is
+(spec R4). The ref must be this repo's image **by digest**; anything else fails the job. Images
+published after the move to the org are at `ghcr.io/ufawkes/ufawkes-ci`, and both addresses work. The image is
 signed (cosign, keyless): `cosign verify ghcr.io/paruff/ufawkes-ci@<digest> --certificate-identity-regexp '(?i)^https://github\.com/(uFawkes|paruff)/uFawkesPipe/' --certificate-oidc-issuer https://token.actions.githubusercontent.com`.
 
 **Self-hosted runner.** `runner` is honoured only when the caller was triggered by `workflow_dispatch`;
