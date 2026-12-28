@@ -15,7 +15,7 @@ kept them in step, so a field added in uFawkesObs broke `notify-obs` silently.
 
 | Check                                            | How                                                                                       |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| The mirror matches Obs at the pinned release     | `pytest tests/unit/test_dora_schema_mirror.py`: 5 cases pass against v1.0.1               |
+| The mirror matches Obs at the pinned release     | `pytest tests/unit/test_dora_schema_mirror.py`: 5 cases pass against v1.1.0               |
 | A removed required field is caught               | Delete a field from `pr-event.schema.json`: the matching case fails                       |
 | CI runs it                                       | `ci-tests.yml` runs `pytest tests/unit/`; a network error fails there and skips offline   |
 | Not covered yet                                  | A new uFawkesObs release: moving `OBS_RELEASE` is a manual step in the same PR as the port |
