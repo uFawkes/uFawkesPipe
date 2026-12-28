@@ -5,6 +5,25 @@ All notable changes to uFawkesPipe will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.2](https://github.com/uFawkes/uFawkesPipe/compare/v3.1.1...v3.1.2) (2026-12-28)
+
+
+### Fixed
+
+* **agents:** make Pipe skills load and update repo org links ([#377](https://github.com/uFawkes/uFawkesPipe/issues/377)) ([4ce35b4](https://github.com/uFawkes/uFawkesPipe/commit/4ce35b414e66d79f95622cf16c665a8b25d4138d))
+* **ci:** name uFawkesPipe under the uFawkes org ([#368](https://github.com/uFawkes/uFawkesPipe/issues/368)) ([4c1b521](https://github.com/uFawkes/uFawkesPipe/commit/4c1b521da525b3459bf6241b96a0f277b3fa8b7e))
+* **ci:** skip TypeScript lint when there is no package.json ([#354](https://github.com/uFawkes/uFawkesPipe/issues/354)) ([f557c85](https://github.com/uFawkes/uFawkesPipe/commit/f557c85e0c78afd7b26aa2975a5ffded49284136))
+* **dora:** bring the event schema copy up to Obs 1.1.0 ([#380](https://github.com/uFawkes/uFawkesPipe/issues/380)) ([3259197](https://github.com/uFawkes/uFawkesPipe/commit/32591975eccccfd4e118529cc82da20635efa977))
+* **generator:** stop the release when a check fails ([#292](https://github.com/uFawkes/uFawkesPipe/issues/292)) ([#375](https://github.com/uFawkes/uFawkesPipe/issues/375)) ([aff11b5](https://github.com/uFawkes/uFawkesPipe/commit/aff11b55fd81c38ead7602c3bc3ae99f48a09b44))
+* **images:** get the ufawkes-ci image past its scan and publishing ([#379](https://github.com/uFawkes/uFawkesPipe/issues/379)) ([d78ae4c](https://github.com/uFawkes/uFawkesPipe/commit/d78ae4c43cea7fc79b4f0ad122dec40c42e56d59))
+* **security:** load the default gitleaks rules ([#376](https://github.com/uFawkes/uFawkesPipe/issues/376)) ([ae31937](https://github.com/uFawkes/uFawkesPipe/commit/ae31937b7998ed84ef13d9d5599983cb76df06d3))
+
+
+### Docs
+
+* **plan:** plan build once, deploy, sign and clean up ([#292](https://github.com/uFawkes/uFawkesPipe/issues/292)) ([#374](https://github.com/uFawkes/uFawkesPipe/issues/374)) ([60a81da](https://github.com/uFawkes/uFawkesPipe/commit/60a81da25926fc2caf3aca2a3432ee26c0481e08))
+* review the AI policy for the quarter ([#381](https://github.com/uFawkes/uFawkesPipe/issues/381)) ([6140a1a](https://github.com/uFawkes/uFawkesPipe/commit/6140a1adb371d266b9fede158c527e020709e670))
+
 ## [3.1.1](https://github.com/paruff/uFawkesPipe/compare/v3.1.0...v3.1.1) (2026-11-29)
 
 
