@@ -25,7 +25,12 @@ case "$TARGETARCH" in
   *) echo "unsupported TARGETARCH: $TARGETARCH" >&2; exit 1 ;;
 esac
 fetch docker-cli "$TARGETARCH" "https://download.docker.com/linux/static/stable/${docker_arch}/docker-@V@.tgz" /out/docker-cli/docker.tgz
-fetch docker-compose "$TARGETARCH" "https://github.com/docker/compose/releases/download/v@V@/docker-compose-linux-${docker_arch}" /out/docker-compose/docker-compose
+# Compose comes from Docker's own apt repository, whose signed index lists each package's SHA-256.
+fetch docker-compose "$TARGETARCH" "https://download.docker.com/linux/debian/dists/trixie/pool/stable/${TARGETARCH}/docker-compose-plugin_@V@-1~debian.13~trixie_${TARGETARCH}.deb" /out/docker-compose/plugin.deb
+dpkg-deb --fsys-tarfile /out/docker-compose/plugin.deb \
+  | tar -xO ./usr/libexec/docker/cli-plugins/docker-compose > /out/docker-compose/docker-compose
+rm /out/docker-compose/plugin.deb
+test -s /out/docker-compose/docker-compose
 fetch actions-runner "$TARGETARCH" "https://github.com/actions/runner/releases/download/v@V@/actions-runner-linux-${runner_arch}-@V@.tar.gz" /out/actions-runner/runner.tgz
 fetch semgrep-rules any "https://github.com/semgrep/semgrep-rules/archive/@V@.tar.gz" /out/semgrep-rules/rules.tgz
 # Infrastructure tools (fawkes's Terraform, Kubernetes and ArgoCD hooks). Each publisher's own

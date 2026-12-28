@@ -2,24 +2,24 @@
   "schema": 1,
   "tools": {
     "actions-runner": {
-      "version": "2.338.1",
+      "version": "2.339.1",
       "sha256": {
-        "amd64": "08e9ccb3604d2462c24b5e33604dc30810296ca15cc65f23cffd4317eb144c37",
-        "arm64": "475e0c149fd3b611610127b9664ba5bacf5c6928795cc448ab520bb5f324bede"
+        "amd64": "54f810059f43463d2caf9d57fec2fc04fab8f57fd207c6d77be57ff7f07ba11f",
+        "arm64": "e281e58381a03c67a5f4387b0323ac57c879e24872a46e14570b1ef0690f49d0"
       }
     },
     "docker-cli": {
-      "version": "29.9.2",
+      "version": "29.10.2",
       "sha256": {
-        "amd64": "9ac225999fd5e863f7694c728ef23d480616b1e5639328fa309befd4243d69eb",
-        "arm64": "873b3e0207857c3b2f28392fb922f3ea6efe37620c16d4d4aaf2fef409c90b73"
+        "amd64": "6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9",
+        "arm64": "99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f"
       }
     },
     "docker-compose": {
-      "version": "5.8.0",
+      "version": "5.8.1",
       "sha256": {
-        "amd64": "b8840f5008c447f41fce0a57ae3adeab42c89b1eb6e6012524bcabbfb4ffbaf6",
-        "arm64": "1a9c918b2fb49b9c87f0018c64b5abd0d30715155e98dc939779fbaee6c414d3"
+        "amd64": "94ba7becf78e18a02ce29f1d6d33a9baef0b71de040865130c5a37202387cf31",
+        "arm64": "9a1f6fa6c63624a88f0e4eee40ed727e9e31de934e98462f4ece68b37ab4f016"
       }
     },
     "semgrep-rules": {

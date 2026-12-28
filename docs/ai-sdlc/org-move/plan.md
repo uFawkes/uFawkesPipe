@@ -17,15 +17,17 @@ required Pre-flight check.
 - The signing workflows expect a certificate that names `uFawkes`. A signature
   made now can't name the old owner, so the default no longer accepts it. The
   README command accepts both, for images signed before the move.
-- Images stay at `ghcr.io/paruff/*`: packages don't move with a repo.
+- `ufawkes-ci` is published to `ghcr.io/ufawkes` from now on, with the repo's own
+  token (uFawkesAI#386 q1, option 2). Images already at `ghcr.io/paruff` stay
+  there. The preflight workflow and `pipe-ci release-match` accept both.
 
 ## Rollout
 
 Release this as v3.1.2. Each other repo then changes its calls and its
 pre-commit `rev` to v3.1.2 in one PR.
 
-Not in this change: the `ufawkes-ci` image build, red since 2026-12-07 on its
-Trivy gate, and a token that lets this repo push to `ghcr.io/paruff`.
+A repo's `ci-image` pin can move only after the new package is public and the repo
+calls a Pipe release that accepts the new address.
 
 ## Verification Strategy
 
@@ -37,5 +39,7 @@ Trivy gate, and a token that lets this repo push to `ghcr.io/paruff`.
 | No call here names the old owner | `tests/unit/test_self_pins.py` |
 | The signer default matches the org only | `tests/unit/test_reusable_image.py` |
 | Another repo passes parity after the change | Run the check on a uFawkesDojo clone with its calls renamed |
+| Preflight takes both image addresses and no other | `tests/unit/test_ci_image_owner.py` |
+| Release match follows the devcontainer's address | `images/ci/tests/test-release-match.sh` |
 | CI starts again | The checks on this change's own PR run |
 | A real signature verifies | Not proven here: the next signed image shows it |

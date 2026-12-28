@@ -1,4 +1,4 @@
-# Build, verify and publish ghcr.io/paruff/ufawkes-ci (docs/ci-runner-image/).
+# Build, verify and publish ghcr.io/ufawkes/ufawkes-ci (docs/ci-runner-image/).
 # Mirrors uFawkesAI's build-devsecops-images.yml.
 #
 #   PR (image paths): build natively on amd64 + arm64, run tests/verify.sh on it,
@@ -9,7 +9,7 @@
 #   Weekly / manual: the same with the Trivy gate, rescans for new CVEs.
 #
 # Verify a published image (cosign v3+: signatures are OCI referrers):
-#   cosign verify ghcr.io/paruff/ufawkes-ci@<digest> \
+#   cosign verify ghcr.io/ufawkes/ufawkes-ci@<digest> \
 #     --certificate-identity-regexp '(?i)^https://github\.com/(uFawkes|paruff)/uFawkesPipe/' \
 #     --certificate-oidc-issuer https://token.actions.githubusercontent.com
 
@@ -39,7 +39,7 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 env:
-  IMAGE: ghcr.io/paruff/ufawkes-ci
+  IMAGE: ghcr.io/ufawkes/ufawkes-ci
 
 jobs:
   build:

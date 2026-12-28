@@ -53,8 +53,9 @@ on:
       ci-image:
         description: >-
           Run the job in this image, by digest:
-          ghcr.io/paruff/ufawkes-ci@sha256:<64 hex>. CI's hook stages then use the
-          same toolchain as a laptop (ci-pipeline spec R4). Empty keeps the
+          ghcr.io/ufawkes/ufawkes-ci@sha256:<64 hex>, or ghcr.io/paruff for one
+          published before the move. CI's hook stages then use the same toolchain
+          as a laptop (ci-pipeline spec R4). Empty keeps the
           GitHub-hosted runner's own tools. A ref without a digest fails the job.
           Not the CDE images (fawkes-space, fawkes-core): those are for development.
         required: false
@@ -89,7 +90,7 @@ jobs:
     # Only this repo's CI image, by digest, becomes the container. Anything else
     # leaves the job on the host, where the first step fails it loudly rather than
     # pulling and running an image nobody vetted.
-    container: ${{ startsWith(inputs.ci-image, 'ghcr.io/paruff/ufawkes-ci@sha256:') && inputs.ci-image || null }}
+    container: ${{ (startsWith(inputs.ci-image, 'ghcr.io/ufawkes/ufawkes-ci@sha256:') || startsWith(inputs.ci-image, 'ghcr.io/paruff/ufawkes-ci@sha256:')) && inputs.ci-image || null }}
     # A host runner runs `run:` steps with `bash -e {0}`; a job container defaults to
     # `sh`, which has no [[ ]]. Spell out the host default so both behave the same.
     defaults:
@@ -112,8 +113,8 @@ jobs:
         env:
           CI_IMAGE: ${{ inputs.ci-image }}
         run: |
-          if ! [[ "$CI_IMAGE" =~ ^ghcr\.io/paruff/ufawkes-ci@sha256:[0-9a-f]{64}$ ]]; then
-            echo "::error::ci-image must be ghcr.io/paruff/ufawkes-ci@sha256:<64 hex>, got '${CI_IMAGE}'"
+          if ! [[ "$CI_IMAGE" =~ ^ghcr\.io/(ufawkes|paruff)/ufawkes-ci@sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::ci-image must be ghcr.io/ufawkes/ufawkes-ci@sha256:<64 hex>, got '${CI_IMAGE}'"
             exit 1
           fi
 
