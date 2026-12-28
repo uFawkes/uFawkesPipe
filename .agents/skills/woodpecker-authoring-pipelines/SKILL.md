@@ -1,7 +1,6 @@
 ---
 name: woodpecker-authoring-pipelines
-description: Validate Woodpecker config before pushing and debug "works locally, fails in CI" with a probe step. Load when editing .woodpecker.yml, giving a step a secret, or when a step behaves differently than it does locally.
-applies: .woodpecker.yml
+description: "Use when a Woodpecker step behaves differently in CI than locally, when giving a step a secret, or before pushing a change to .woodpecker.yml."
 ---
 
 # Authoring Woodpecker pipelines

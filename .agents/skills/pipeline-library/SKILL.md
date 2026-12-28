@@ -1,7 +1,6 @@
 ---
 name: pipeline-library
-description: Woodpecker CI pipeline conventions, DORA logging, step patterns, and idempotency rules for uFawkesPipe
-applies: .woodpecker.yml, .github/workflows/**/*.yml, compose.yaml
+description: "Use when writing or editing steps in .woodpecker.yml or reusable GitHub Actions workflows, including DORA JSON logging, idempotency, credentials and error handling."
 ---
 
 # Pipeline Library — Woodpecker CI Standards
