@@ -232,7 +232,7 @@ services:
       retries: 3
 
   ufawkes-ci-runner:
-    image: ghcr.io/paruff/ufawkes-ci@sha256:575c812d55ca8f9c4faa5afb77dbb721969f8e866448fe7641e835be79057ee0
+    image: ghcr.io/ufawkes/ufawkes-ci@sha256:f9d472c728d06940b3eb1d2142251a5a86ca58887b6ababaffab58de293ddf83
     entrypoint: /usr/local/bin/runner.sh
     env_file: .env
     hostname: ufawkes-ci-runner

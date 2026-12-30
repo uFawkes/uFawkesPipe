@@ -58,7 +58,7 @@ Anything not in that table is not enforced.
 
 | Tool | Version | Used for |
 | --- | --- | --- |
-| OpenCode | 2.1.2, in the `fawkes-space` 2.2.0 development image | Main development agent |
+| OpenCode | 2.6.5, in the `fawkes-space` 3.3.0 development image | Main development agent |
 | OpenCode in GitHub comments (`/oc`) | 1.18.26, pinned in `opencode.yml` | Works when a maintainer comments. Models: Qwen3 Coder on NVIDIA, Gemini 2.5 Flash, or DeepSeek V4 Flash on OpenCode Zen |
 | Claude Code | not pinned here; whichever version the person runs | Development, review, docs |
 | Claude model | not pinned here; chosen per session | Used by Claude Code |
