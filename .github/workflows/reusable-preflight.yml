@@ -367,10 +367,10 @@ jobs:
             key="${trimmed%%=*}"
             value="${trimmed#*=}"
 
-            if printf '%s\n' "$key" | grep -Eiq "$sensitive_key_regex"; then
-              if printf '%s\n' "$value" | grep -Eq "$placeholder_value_regex"; then
+            if grep -Eiq "$sensitive_key_regex" <<< "$key"; then
+              if grep -Eq "$placeholder_value_regex" <<< "$value"; then
                 :  # Known placeholder pattern — OK
-              elif printf '%s\n' "$value" | grep -Eq "$template_var_regex"; then
+              elif grep -Eq "$template_var_regex" <<< "$value"; then
                 :  # Uses environment variable template — OK (e.g., ${PASSWORD}, $TOKEN)
               else
                 echo "❌ Concrete value detected for sensitive key '$key' in .env.example"

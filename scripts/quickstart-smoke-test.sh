@@ -49,7 +49,7 @@ done
 # 4. Wait for SonarQube
 echo "✅ [PASS] Step 4: Wait for SonarQube (localhost:9001, timeout 90s)"
 for i in {1..45}; do
-  if curl -sf http://localhost:9001/api/system/status | grep -q '"status":"UP"'; then
+  if grep -q '"status":"UP"' < <(curl -sf http://localhost:9001/api/system/status); then
     echo "   SonarQube is ready"
     break
   fi
