@@ -1,7 +1,7 @@
 # ufawkes-ci: the suite's CI image (docs/ci-runner-image/spec.md).
 # Layered on the published fawkes-core, never rebuilt here (spec R1).
-# fawkes-core 2.2.0; bump together with uFawkesAI's next CDE release (R4).
-FROM ghcr.io/paruff/fawkes-core@sha256:a543cc17a99f20cb9044f424402dcb3ae0d1a0b68f152e395317ad372910427c AS base
+# fawkes-core 3.3.0; bump together with uFawkesAI's next CDE release (R4).
+FROM ghcr.io/ufawkes/fawkes-core@sha256:fad66a37e2618958ceea706bc73acefd27054a65f70ddb7260d70ae9befb4d80 AS base
 
 # Fetch every download and verify it against runner.lock. A mismatch fails
 # the build (spec R3); nothing here is trusted by version alone.
@@ -153,7 +153,7 @@ SH
 COPY Dockerfile /tmp/Dockerfile
 RUN <<'SH'
 set -euxo pipefail
-d="$(sed -n 's/^FROM ghcr.io\/paruff\/fawkes-core@\(sha256:[0-9a-f]\{64\}\) AS base$/\1/p' /tmp/Dockerfile)"
+d="$(sed -n 's/^FROM ghcr.io\/ufawkes\/fawkes-core@\(sha256:[0-9a-f]\{64\}\) AS base$/\1/p' /tmp/Dockerfile)"
 test -n "${d}"
 printf '%s\n' "${d}" > /etc/ufawkes/ci-base-digest
 rm /tmp/Dockerfile
