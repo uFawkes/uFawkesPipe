@@ -18,7 +18,7 @@ def service():
 @pytest.mark.unit
 def test_image_is_the_ci_image_pinned_by_digest(service):
     assert re.fullmatch(
-        r"ghcr\.io/paruff/ufawkes-ci@sha256:[0-9a-f]{64}", service["image"]
+        r"ghcr\.io/ufawkes/ufawkes-ci@sha256:[0-9a-f]{64}", service["image"]
     )
 
 
