@@ -61,7 +61,7 @@
 | **docs/ARCHITECTURE.md** | How components connect — service map, data flows, network topology, suite mode |
 | **docs/KNOWN_LIMITATIONS.md** | What's broken or missing — living document, agents must not make these worse |
 | **docs/CHANGE_IMPACT_MAP.md** | What breaks when — cross-plane impact of contract, compose, pipeline changes |
-| **docs/AI_STANCE.md** | AI tooling policy for this repo — model selection, cost tracking, stance on AI-generated code |
+| **AI_STANCE.md** | AI tooling policy for this repo — model selection, cost tracking, stance on AI-generated code |
 | **docs/RELEASE_PROCESS.md** | How we cut a release — gates, changelog, tagging, verification |
 | **docs/DEPLOYMENT_STRATEGY.md** | How the platform itself deploys — standalone vs suite, rollback, progressive delivery N/A |
 

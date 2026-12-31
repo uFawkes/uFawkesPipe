@@ -1,6 +1,6 @@
 {
   "name": "uFawkesPipe Development",
-  "image": "ghcr.io/paruff/fawkes-space:2.2.0@sha256:f5d07e71c3d471e46d1825bd7dcfabec640dfa31801dbf94c48465bd5d4caf70",
+  "image": "ghcr.io/ufawkes/fawkes-space:3.3.0@sha256:6fed13b82afcc191f0fe919b7d546b0366b2868263ed33d06f90175e7b35dc9e",
   "customizations": {
     "vscode": {
       "extensions": [

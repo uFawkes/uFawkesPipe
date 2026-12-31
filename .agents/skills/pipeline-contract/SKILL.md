@@ -1,7 +1,6 @@
 ---
 name: pipeline-contract
-description: .fawkespipe.yml (migrating from .deliveryd.yml) schema, validation, breaking change detection, and migration patterns for uFawkesPipe
-applies: .fawkespipe.yml.example, examples/.fawkespipe-*.yml, .woodpecker.yml, .github/workflows/**/*.yml
+description: "Use when changing the .fawkespipe.yml contract, its fields or defaults, scripts/generate_woodpecker_yml.py, or examples that follow the contract, or when judging whether a change breaks app repos."
 ---
 
 # Pipeline Contract — Schema and Migration

@@ -4,7 +4,8 @@ SKILL = (
     Path(__file__).parent.parent.parent
     / ".agents"
     / "skills"
-    / "woodpecker-pipeline-conventions.md"
+    / "woodpecker-pipeline-conventions"
+    / "SKILL.md"
 )
 
 
@@ -15,5 +16,6 @@ def test_skill_has_frontmatter_and_core_rules():
         assert rule in text
 
 
-def test_skill_is_not_duplicated_under_claude_dir():
-    assert not (SKILL.parents[3] / ".claude" / "skills" / SKILL.name).exists()
+def test_claude_skills_dir_is_a_link_not_a_copy():
+    root = SKILL.parents[3]
+    assert (root / ".claude" / "skills").resolve() == root / ".agents" / "skills"

@@ -1,5 +1,10 @@
 title = "Gitleaks Configuration"
 
+# Without this a custom config has no rules at all, and every scan passes.
+# Reviewed findings in old commits are listed by fingerprint in .gitleaksignore.
+[extend]
+useDefault = true
+
 [allowlist]
 description = "Allow placeholders used in educational materials and test fixtures"
 regexes = [

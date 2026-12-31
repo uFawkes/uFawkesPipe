@@ -1,80 +1,70 @@
 ---
-repo: paruff/uFawkesAI
-suite: uFawkesAI
-stance_type: platform-engineering-template
+repo: uFawkes/uFawkesPipe
+suite: uFawkes
+stance_type: delivery-plane
 owner: Phil Ruff
-last_reviewed: 2026-09-27
-next_review_due: 2026-12-27
+last_reviewed: 2026-12-28
+next_review_due: 2027-03-28
 review_cadence: quarterly
 ---
 
-# AI Stance — uFawkesAI
+# AI Stance — uFawkesPipe
 
-This is the living AI stance for the `paruff/uFawkesAI` template repository. It is
-the authoritative policy document. `docs/AI_POLICY.md` is an unfilled starting
-template for new repositories and is not policy for this one.
+This is the authoritative AI policy for `uFawkes/uFawkesPipe`.
 
-**Last reviewed:** 2026-09-27
-**Next review due:** 2026-12-27 (quarterly)
+**Last reviewed:** 2026-12-28
+**Next review due:** 2027-03-28 (quarterly)
 
 ---
 
 ## 1. Expectation of Use
 
-AI is a routine part of how this repository is built and maintained. There are
-four execution-boundary agents — `@planner`, `@builder`, `@verifier`,
-`@operator` — and agents implement, humans decide. AI output is never merged
-without human review, and no agent merges its own work.
+AI is a routine part of how this repository is built and maintained. Agents
+implement, and humans decide. AI output is never merged without human review, and
+no agent merges its own work.
 
-This repository is a **template and configuration repo**: it contains no
-application source, no build output, and no CLI. Its product is the agent
-framework itself — instructions, skills, workflows, hooks, rules, and dual
-harness configuration. That distinction drives the guardrails in section 3.
+This repository is the **integration and delivery plane**: a Woodpecker CI stack,
+and the reusable workflows and hooks that the other suite repositories call. A
+mistake here reaches all of them.
 
 ## 2. Organizational Support
 
-AI use here is backed by repository infrastructure, not convention:
+- `AGENTS.md` is the one policy file every agent loads. `CLAUDE.md`, `GEMINI.md`,
+  `.cursorrules`, `.cursor/rules/AGENTS.md` and `.github/copilot-instructions.md`
+  point to it.
+- No agent definitions live here. Five skills are in `.agents/skills/` and nine
+  commands in `.agents/commands/`. Shared agents come from uFawkesAI.
+- **Feedback:** raise a concern about this policy, or a suspected breach of it, as
+  a GitHub issue here with "AI stance" in the title. Report a breach on the pull
+  request too.
 
-- `AGENTS.md` is the single always-loaded policy source, symlinked to
-  `CLAUDE.md`, `.cursorrules`, `.cursor/rules/AGENTS.md`, and
-  `.github/copilot-instructions.md`.
-- Four execution-boundary agents, nine stage skills, three workflows, and nine
-  commands are defined under `.agents/`.
-- The `ai-stance` and `ai-policy-lifecycle` skills own this document and its
-  quarterly review.
-- **Feedback and escalation:** raise a stance question or a suspected
-  Prohibited-item violation as a GitHub issue on this repo, tagged
-  `ai-stance`. The stance is only as good as its ability to be corrected, so
-  a disagreement with it is a valid reason to open an issue rather than work
-  around it silently. A Prohibited-item violation is also a CI concern: report
-  it on the PR.
-- A pre-commit hook suite runs on every commit, including gitleaks and
-  detect-secrets.
-- Contract assertions in `.agents/assertions/` validate agent reports.
+What is checked today, and whether it stops a merge (read from the workflows and
+the `main` ruleset on 2026-12-28):
 
-Enforcement that actually exists today, verified against `.github/workflows/`:
+| Check | Where | Stops a merge? |
+| --- | --- | --- |
+| Secrets (Gitleaks) | `Pre-flight` on every pull request, and the commit hook | Yes |
+| Static analysis (Semgrep `p/ci`) | `Pre-flight`, push-stage hooks | Yes. It has no workflow of its own |
+| This file's review date and shape | `Pre-flight`, `scripts/check-ai-stance.sh` | Yes |
+| A `plan.md` for changes to code paths | `Artifact Chain` | Yes |
+| Vulnerabilities in the `ufawkes-ci` image | `build-ci-image.yml` | No. It stops the image from being published |
+| Secrets in history (Gitleaks, TruffleHog) and vulnerabilities (Trivy) | `Security Scanning` in `ci-pipeline.yml` | No. It fails the pipeline, but is not a required check |
+| New dependencies | `Dependency Review` in `ci-pipeline.yml` | No. It fails the pipeline, but is not a required check |
+| CodeQL | GitHub's default setup | No, it only reports |
 
-| Gate                              | Workflow               | Mechanism                                      |
-| --------------------------------- | ---------------------- | ---------------------------------------------- |
-| Secrets, pre-commit               | local pre-commit hooks | exits non-zero on a finding                    |
-| Secret-detection contract         | `agent-ci.yml`         | exits non-zero if the validator cannot go red  |
-| Repo-wide secret scan            | `secret-scan.yml`      | gitleaks, exits non-zero on a finding          |
-| Dependency review                 | `dependency-review.yml` | gates newly introduced vulnerable or unlicensed deps |
-| Merge to `main`                   | `main-ci-guard.yml`    | blocks until `ci-quality` passes               |
-| Container CVEs                    | `image-build.yml`, `image-release.yml` | Trivy writes to the job summary only — advisory |
-| Static analysis (SAST)            | none                   | no workflow runs Semgrep or CodeQL — advisory   |
-
-Anything not in that table is a reporting target, not a gate. Recording a
-finding in a report does not enforce anything on its own.
+Anything not in that table is not enforced.
 
 ## 3. Permitted Tools
 
-| Tool             | Version / status                                                | Purpose                                     |
-| ---------------- | --------------------------------------------------------------- | ------------------------------------------- |
-| opencode         | 1.18.32 (pinned by the dual-harness smoke test)                  | Primary agentic development tool           |
-| Claude Code      | 2.1.283 (pinned by the dual-harness smoke test)                  | Skill authoring, code review, content      |
-| Claude model     | not pinned in this repository; selected per session             | Reasoning backend                           |
-| GitHub Copilot   | current                                                          | IDE code completion                         |
+| Tool | Version | Used for |
+| --- | --- | --- |
+| OpenCode | 2.6.5, in the `fawkes-space` 3.3.0 development image | Main development agent |
+| OpenCode in GitHub comments (`/oc`) | 1.18.26, pinned in `opencode.yml` | Works when a maintainer comments. Models: Qwen3 Coder on NVIDIA, Gemini 2.5 Flash, or DeepSeek V4 Flash on OpenCode Zen |
+| Claude Code | not pinned here; whichever version the person runs | Development, review, docs |
+| Claude model | not pinned here; chosen per session | Used by Claude Code |
+| GitHub Copilot | current (editor extension) | Code completion |
+
+How a model is chosen: `docs/MODEL_POLICY.md`.
 
 ---
 
@@ -88,28 +78,23 @@ finding in a report does not enforce anything on its own.
 - Bypassing branch protection rules, or an agent merging its own pull request.
 - AI-generated security, compliance, or policy documents published without
   qualified human review.
-- AI-authored changes to the agent framework itself — `.agents/agents/`,
-  `.agents/skills/`, `.agents/workflows/`, `.claude/settings.json`, or
-  `.opencode/plugins/` — without explicit human sign-off. These files govern
-  what every future contributor and every automated agent is permitted to do,
-  and the hook entry points execute shell commands.
-- Publishing an enforcement claim that this repository does not implement. This
-  is a template: a skill that claims it "blocks merge" propagates a false
-  guarantee into every repository copied from here.
-- Editing the secret-detection validator to make a known-finding test pass.
+- AI-authored changes to the agent setup without explicit human sign-off:
+  `.claude/settings.json`, `.opencode/plugins/`, `.agents/commands/` or `.agents/skills/`.
+  These files decide what every agent may do, and some of them run shell commands.
+- Publishing an enforcement claim that this repository does not implement.
+- Editing the secret-detection check to make a known-finding test pass.
 
 ### Permitted with Guardrails
 
-| Use                                                     | Guardrail                                                                 |
-| ------------------------------------------------------- | ------------------------------------------------------------------------- |
-| AI-generated code merged to `main`                       | Human review required; pre-commit and the enforced gates in section 2 must pass |
-| AI-assisted spec and design documents                    | `discovery-brief.md` must exist first                                      |
-| AI-authored agent, skill, or workflow definitions        | `scripts/check-harness-parity.sh` and `scripts/dual-harness-smoke.sh` must pass |
-| AI-authored hook or secret-scanner changes               | `scripts/test-check-secret-detection.sh` and the hook end-to-end tests must pass |
-| Agent sessions modifying infrastructure                   | Evidence gate passed by `@verifier`; human approval before release         |
-| AI-generated release notes and PR bodies                  | Human review before publishing                                             |
-| AI-generated content in Dojo modules                     | Disclose to learners that AI assisted in authoring                         |
-| opencode sessions in this repository                      | Load `AGENTS.md` and the relevant skill at session start                   |
+| Use | Guardrail |
+| --- | --- |
+| AI-generated code merged to `main` | Human review required; pre-commit and the blocking checks in section 2 must pass |
+| AI-assisted specs and designs | They follow `docs/ai-sdlc/<feature>/`: intent, then spec, then plan |
+| AI-authored changes to agents, skills or commands | `scripts/check-harness-parity.sh` must pass, with human sign-off |
+| AI-authored changes to hooks or the secret scanner | `scripts/test-check-secret-detection.sh` must pass |
+| Agent sessions that change infrastructure | Evidence in the pull request; human approval before release |
+| AI-generated release notes and pull request text | Human review before publishing |
+| Agent sessions in this repository | Load `AGENTS.md` first |
 
 ### Allowed
 
@@ -122,19 +107,16 @@ finding in a report does not enforce anything on its own.
 
 ## 5. Role Applicability
 
-This stance applies to every human contributor and every AI agent working in
-this repository, including opencode sessions, Claude Code sessions, GitHub
-Copilot, Cursor, any CI automation, and any future agent added to the suite.
+This stance applies to every human contributor and every AI agent working in this
+repository, including CI automation and any agent added later.
 
 Agents must:
 
-1. Load the `ai-stance` skill and confirm this file exists before beginning
-   work.
-2. Load `AGENTS.md` and the stage-relevant skill at session start.
-3. Halt and request explicit human authorization before any action that falls
-   into the Prohibited bucket, rather than proceeding on judgement.
-4. Report findings as evidence with a source, and never describe an
-   unvalidated finding as an enforced gate.
+1. Load `AGENTS.md` at session start, and confirm that this file exists.
+2. Stop and ask for explicit human authorization before any action in the
+   Prohibited list.
+3. Report findings as evidence with a source, and never describe something as
+   enforced unless section 2 says so.
 
 Humans remain accountable for every merge, every release, and every quarterly
 review of this document.

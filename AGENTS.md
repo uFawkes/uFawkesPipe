@@ -16,7 +16,7 @@
 
 ## 1. Identity
 
-- **Repo:** `paruff/uFawkesPipe`
+- **Repo:** `uFawkes/uFawkesPipe`
 - **What this is:** Integration & Delivery Plane of the Fawkes IDP family. Provides a Woodpecker-based CI/CD platform via Docker Compose with a standardised pipeline contract for polyglot applications.
 - **Suite membership:** uFawkesAI
 
@@ -345,7 +345,7 @@ the `policy-check` step in `.woodpecker.yml`.
 ## Design and brand
 
 Fawkes and the uFawkes suite share one design reference, owned by
-uFawkes.dev: [DESIGN.md](https://github.com/paruff/uFawkes.dev/blob/main/DESIGN.md) and the machine-readable tokens at
+uFawkes.dev: [DESIGN.md](https://github.com/uFawkes/uFawkes.dev/blob/main/DESIGN.md) and the machine-readable tokens at
 <https://ufawkes.dev/design/tokens.json>. Read it before changing colours, logos, fonts or UI copy in this
 repo. Link to it; don't copy it here.
 
@@ -359,14 +359,14 @@ repo. Link to it; don't copy it here.
 
 ## 12. Workflow: board, gates, review
 
-- UI changes: read [DESIGN.md](https://github.com/paruff/uFawkes.dev/blob/main/DESIGN.md) first (tokens, components, do and don't)
+- UI changes: read [DESIGN.md](https://github.com/uFawkes/uFawkes.dev/blob/main/DESIGN.md) first (tokens, components, do and don't)
 - Reviewing a PR: apply REVIEW.md (what is Important, verification, validation, security)
 
 Status lives only on [Project #7](https://github.com/users/paruff/projects/7):
 no status labels, no ✅ in plans. Routing labels say who does the work, not its
 state. Work traces to `docs/ai-sdlc/<feature>/` intent → spec → plan; plans link
 issues, never list tasks. Statuses, Gate, lifecycle and owner decisions:
-[the board rules](https://github.com/paruff/uFawkes.dev/blob/main/docs/ai-sdlc/suite-release/plan.md#the-board-statuses-gates-and-moves).
+[the board rules](https://github.com/uFawkes/uFawkes.dev/blob/main/docs/ai-sdlc/suite-release/plan.md#the-board-statuses-gates-and-moves).
 
 ```bash
 # 1. Next item for an agent (label: the routing label you run as, claude-code or opencode)

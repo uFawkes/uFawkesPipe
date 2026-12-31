@@ -185,7 +185,7 @@ if [ -f ".env" ]; then
     if grep -q "^${var}=" .env; then
       value=$(grep "^${var}=" .env | cut -d= -f2-)
       # Check for default/placeholder values
-      if echo "$value" | grep -qiE "your_|change_me|your-"; then
+      if grep -qiE "your_|change_me|your-" <<< "$value"; then
         warning "$var is set to default value, please update .env"
       else
         success "$var is configured"

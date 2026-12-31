@@ -27,8 +27,8 @@ cat > "${TMP}/bin/curl" << 'STUB'
 # token request -> JSON; manifest HEAD -> headers carrying STUB_DIGEST. STUB_FAIL=1: a 404.
 [[ "${STUB_FAIL:-}" == 1 ]] && exit 22
 case "$*" in
-  *"/token?"*) echo '{"token":"t"}' ;;
-  *"/manifests/"*) printf 'HTTP/2 200\r\ndocker-content-digest: %s\r\n\r\n' "${STUB_DIGEST}" ;;
+  *"${STUB_OWNER:-paruff}/fawkes-core:pull"*) echo '{"token":"t"}' ;;
+  *"/v2/${STUB_OWNER:-paruff}/fawkes-core/manifests/"*) printf 'HTTP/2 200\r\ndocker-content-digest: %s\r\n\r\n' "${STUB_DIGEST}" ;;
   *) exit 2 ;;
 esac
 STUB
@@ -36,6 +36,8 @@ chmod +x "${TMP}/bin/curl"
 export PATH="${TMP}/bin:${PATH}"
 
 printf '{ "image": "ghcr.io/paruff/fawkes-space:2.0.0@sha256:abc" }\n' > "${TMP}/dc.json"
+printf '{ "image": "ghcr.io/ufawkes/fawkes-space:3.3.0@sha256:abc" }\n' > "${TMP}/org.json"
+printf '{ "image": "ghcr.io/someone/fawkes-space:3.3.0@sha256:abc" }\n' > "${TMP}/stranger.json"
 printf '{ "image": "mcr.microsoft.com/devcontainers/base:ubuntu" }\n' > "${TMP}/other.json"
 printf '%s\n' "${A}" > "${TMP}/base"
 
@@ -50,6 +52,8 @@ echo "release-match:"
 expect "same release passes" 0 "$(run "${TMP}/dc.json" STUB_DIGEST="${A}")"
 expect "a different release fails" 1 "$(run "${TMP}/dc.json" STUB_DIGEST="${B}")"
 grep -q "${A}" "${TMP}/out" && grep -q "${B}" "${TMP}/out" && ok "and names both digests" || bad "error does not name both digests"
+expect "an image from the org is looked up in the org" 0 "$(run "${TMP}/org.json" STUB_OWNER=ufawkes STUB_DIGEST="${A}")"
+expect "an image from any other owner is exit 67" 67 "$(run "${TMP}/stranger.json" STUB_OWNER=someone STUB_DIGEST="${A}")"
 expect "a registry failure is exit 67, not a pass" 67 "$(run "${TMP}/dc.json" STUB_FAIL=1 STUB_DIGEST="${A}")"
 expect "a devcontainer that pins no fawkes-space is exit 67" 67 "$(run "${TMP}/other.json" STUB_DIGEST="${A}")"
 expect "no devcontainer file is exit 67" 67 "$(run "${TMP}/missing.json" STUB_DIGEST="${A}")"

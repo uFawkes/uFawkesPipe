@@ -1,7 +1,6 @@
 ---
 name: language-pack
-description: Buildpack configuration and language-specific build/test/scan patterns for uFawkesPipe. Defers to buildpack-agent for language matrix and implementation details.
-applies: pack/*, examples/.fawkespipe-*.yml
+description: "Use when adding or changing language or Cloud Native Buildpacks support in uFawkesPipe, including pack/ and the example .fawkespipe-*.yml files (Java, Python, Node.js, Go, Ruby)."
 ---
 
 # Language Pack — Buildpack Language Support

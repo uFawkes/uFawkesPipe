@@ -1,7 +1,7 @@
 # ufawkes-ci: the suite's CI image (docs/ci-runner-image/spec.md).
 # Layered on the published fawkes-core, never rebuilt here (spec R1).
-# fawkes-core 2.2.0; bump together with uFawkesAI's next CDE release (R4).
-FROM ghcr.io/paruff/fawkes-core@sha256:a543cc17a99f20cb9044f424402dcb3ae0d1a0b68f152e395317ad372910427c AS base
+# fawkes-core 3.3.0; bump together with uFawkesAI's next CDE release (R4).
+FROM ghcr.io/ufawkes/fawkes-core@sha256:fad66a37e2618958ceea706bc73acefd27054a65f70ddb7260d70ae9befb4d80 AS base
 
 # Fetch every download and verify it against runner.lock. A mismatch fails
 # the build (spec R3); nothing here is trusted by version alone.
@@ -25,7 +25,12 @@ case "$TARGETARCH" in
   *) echo "unsupported TARGETARCH: $TARGETARCH" >&2; exit 1 ;;
 esac
 fetch docker-cli "$TARGETARCH" "https://download.docker.com/linux/static/stable/${docker_arch}/docker-@V@.tgz" /out/docker-cli/docker.tgz
-fetch docker-compose "$TARGETARCH" "https://github.com/docker/compose/releases/download/v@V@/docker-compose-linux-${docker_arch}" /out/docker-compose/docker-compose
+# Compose comes from Docker's own apt repository, whose signed index lists each package's SHA-256.
+fetch docker-compose "$TARGETARCH" "https://download.docker.com/linux/debian/dists/trixie/pool/stable/${TARGETARCH}/docker-compose-plugin_@V@-1~debian.13~trixie_${TARGETARCH}.deb" /out/docker-compose/plugin.deb
+dpkg-deb --fsys-tarfile /out/docker-compose/plugin.deb \
+  | tar -xO ./usr/libexec/docker/cli-plugins/docker-compose > /out/docker-compose/docker-compose
+rm /out/docker-compose/plugin.deb
+test -s /out/docker-compose/docker-compose
 fetch actions-runner "$TARGETARCH" "https://github.com/actions/runner/releases/download/v@V@/actions-runner-linux-${runner_arch}-@V@.tar.gz" /out/actions-runner/runner.tgz
 fetch semgrep-rules any "https://github.com/semgrep/semgrep-rules/archive/@V@.tar.gz" /out/semgrep-rules/rules.tgz
 # Infrastructure tools (fawkes's Terraform, Kubernetes and ArgoCD hooks). Each publisher's own
@@ -148,7 +153,7 @@ SH
 COPY Dockerfile /tmp/Dockerfile
 RUN <<'SH'
 set -euxo pipefail
-d="$(sed -n 's/^FROM ghcr.io\/paruff\/fawkes-core@\(sha256:[0-9a-f]\{64\}\) AS base$/\1/p' /tmp/Dockerfile)"
+d="$(sed -n 's/^FROM ghcr.io\/ufawkes\/fawkes-core@\(sha256:[0-9a-f]\{64\}\) AS base$/\1/p' /tmp/Dockerfile)"
 test -n "${d}"
 printf '%s\n' "${d}" > /etc/ufawkes/ci-base-digest
 rm /tmp/Dockerfile
