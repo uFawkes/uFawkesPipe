@@ -129,12 +129,12 @@ cmd_release_match() {
     echo "pipe-ci: release-match: cannot get a registry token" >&2
     return 67
   }
-  want="$(curl -fsSI -H "Authorization: Bearer ${token}" \
+  if ! want="$(curl -fsSI -H "Authorization: Bearer ${token}" \
     -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json" \
-    "${registry}/v2/${owner}/fawkes-core/manifests/${tag}" | awk -F': ' 'tolower($1) == "docker-content-digest" {print $2}' | tr -d '\r')" || {
+    "${registry}/v2/${owner}/fawkes-core/manifests/${tag}" | awk -F': ' 'tolower($1) == "docker-content-digest" {print $2}' | tr -d '\r')"; then
     echo "pipe-ci: release-match: cannot resolve fawkes-core:${tag}" >&2
     return 67
-  }
+  fi
   if [[ "${have}" != "${want}" ]]; then
     echo "::error::ufawkes-ci is built on fawkes-core ${have}, but the devcontainer pins fawkes-space:${tag}, whose fawkes-core is ${want:-unknown}. CI and development must come from one uFawkesAI release." >&2
     return 1

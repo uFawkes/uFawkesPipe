@@ -132,12 +132,12 @@ setup_sonarqube() {
   local token_name
   token_name="woodpecker-ci-$(date +%s)"
   local response
-  response=$(curl -sf -u "${SONARQUBE_ADMIN_USER}:${SONARQUBE_ADMIN_PASS}" \
+  if ! response=$(curl -sf -u "${SONARQUBE_ADMIN_USER}:${SONARQUBE_ADMIN_PASS}" \
     -X POST "${SONARQUBE_URL}/api/user_tokens/generate" \
-    -d "name=${token_name}" -d "login=woodpecker-ci") || {
+    -d "name=${token_name}" -d "login=woodpecker-ci"); then
     log_error "Failed to generate SonarQube token"
     return 1
-  }
+  fi
 
   local token
   token=$(echo "$response" | jq -r '.token')
@@ -182,12 +182,12 @@ setup_github() {
 
   # Get installation ID
   local installations
-  installations=$(curl -sf -H "Authorization: Bearer ${jwt}" \
+  if ! installations=$(curl -sf -H "Authorization: Bearer ${jwt}" \
     -H "Accept: application/vnd.github+json" \
-    "https://api.github.com/app/installations") || {
+    "https://api.github.com/app/installations"); then
     log_error "Failed to list installations"
     return 1
-  }
+  fi
 
   local installation_id
   if [[ -n "$GITHUB_ORG" ]]; then
@@ -202,14 +202,14 @@ setup_github() {
 
   # Get installation token
   local token_resp
-  token_resp=$(curl -sf -X POST \
+  if ! token_resp=$(curl -sf -X POST \
     -H "Authorization: Bearer ${jwt}" \
     -H "Accept: application/vnd.github+json" \
     "https://api.github.com/app/installations/${installation_id}/access_tokens" \
-    -d '{"permissions": {"contents": "write", "metadata": "read", "actions": "read", "secrets": "write"}}') || {
+    -d '{"permissions": {"contents": "write", "metadata": "read", "actions": "read", "secrets": "write"}}'); then
     log_error "Failed to get installation token"
     return 1
-  }
+  fi
 
   local token
   token=$(echo "$token_resp" | jq -r '.token')
@@ -310,14 +310,14 @@ setup_azure() {
   local sp_name
   sp_name="woodpecker-ci-$(date +%s)"
   local sp_output
-  sp_output=$(az ad sp create-for-rbac \
+  if ! sp_output=$(az ad sp create-for-rbac \
     --name "$sp_name" \
     --role contributor \
     --scopes "/subscriptions/${AZURE_SUBSCRIPTION}/resourceGroups/${AZURE_RG}" \
-    --sdk-auth) || {
+    --sdk-auth); then
     log_error "Failed to create Azure SP"
     return 1
-  }
+  fi
 
   local client_id client_secret tenant_id
   client_id=$(echo "$sp_output" | jq -r '.clientId')
