@@ -1,7 +1,7 @@
 # ufawkes-ci: the suite's CI image (docs/ci-runner-image/spec.md).
 # Layered on the published fawkes-core, never rebuilt here (spec R1).
 # fawkes-core 3.3.0; bump together with uFawkesAI's next CDE release (R4).
-FROM ghcr.io/ufawkes/fawkes-core@sha256:fad66a37e2618958ceea706bc73acefd27054a65f70ddb7260d70ae9befb4d80 AS base
+FROM ghcr.io/ufawkes/fawkes-core@sha256:94757bd826610ff0c0be0acd070b7f6db28ab44b65756a24ef0538792376b777 AS base
 
 # Fetch every download and verify it against runner.lock. A mismatch fails
 # the build (spec R3); nothing here is trusted by version alone.
