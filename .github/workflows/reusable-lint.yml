@@ -403,7 +403,7 @@ jobs:
           cache: true
 
       - name: Run golangci-lint
-        uses: golangci/golangci-lint-action@17ebc353996a2841dc0b207c184c1722a219b928  # v9.3.0
+        uses: golangci/golangci-lint-action@3a856ce7eb4ae71280a9f88071e1533daf60b618  # v9.3.0
         with:
           version: latest
           args: --timeout=5m
